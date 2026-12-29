@@ -8,6 +8,7 @@ function entry(overrides: Partial<NotionScheduleEntry> = {}): NotionScheduleEntr
     url: null,
     name: "Permit set",
     date: "2026-08-10",
+    dateEnd: null, startTime: null, endTime: null, lastEditedTime: null, projectPageIds: [],
     doDate: null,
     completedDate: null,
     status: "Done",

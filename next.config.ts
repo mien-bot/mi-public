@@ -34,6 +34,15 @@ const nextConfig: NextConfig = {
   outputFileTracingExcludes: {
     "/*": [
       "./.env*",
+      "./.git/**/*",
+      "./.claude/**/*",
+      "./.agent/**/*",
+      "./permit-qaqc/**/*",
+      "./**/*.log",
+      "./**/*.pem",
+      "./**/*.pfx",
+      "./**/*.p12",
+      "./**/*.key",
       "./.mi/**/*",
       "./.tmp/**/*",
       "./app/**/*",

@@ -5,7 +5,7 @@ import {
   scheduleProjectOptions,
 } from "./scheduleCreateDraft";
 
-const PAGE_ID = "abc12345abc12345abc12345abc12345";
+const PAGE_ID = "00000000000040008000000000000001";
 
 describe("calendar schedule creation", () => {
   it("keeps only projects with exact confirmed Notion page ids", () => {

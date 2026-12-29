@@ -1,6 +1,6 @@
 param([ValidateSet('Install','Uninstall')][string]$Action = 'Install')
 $ErrorActionPreference = 'Stop'
-$addinId = 'a7e3505e-21c2-4e29-92b1-4c6db1fc44f2'
+$addinId = '2f63113e-bfe2-468a-aba4-50aa02c1266a'
 $manifest = Join-Path $env:APPDATA 'Autodesk\Revit\Addins\2026\Mi.Native.addin'
 if (Get-Process Revit -ErrorAction SilentlyContinue) { throw 'Close Revit before installing or removing Mi CAD.' }
 if ((Test-Path -LiteralPath $manifest) -and -not ([IO.File]::ReadAllText($manifest).Contains("<AddInId>$addinId</AddInId>"))) {
@@ -27,7 +27,7 @@ foreach ($file in $files) {
 }
 $signature = Get-AuthenticodeSignature -LiteralPath (Join-Path $PSScriptRoot 'Mi.Revit.dll')
 if ($signature.Status -ne 'Valid' -or $signature.SignerCertificate.Thumbprint -ne '0000000000000000000000000000000000000000') {
-  throw 'The STUDIO signature could not be verified on this computer. No trust settings were changed.'
+  throw 'The configured add-in signature could not be verified on this computer. No trust settings were changed.'
 }
 $identity = (Get-FileHash -LiteralPath $payloadFile -Algorithm SHA256).Hash.Substring(0,16).ToLowerInvariant()
 $destination = Join-Path $env:LOCALAPPDATA "Mi\Revit\2026\0.1.0-$identity"
@@ -40,7 +40,7 @@ foreach ($file in $files) {
   if ((Get-FileHash -LiteralPath $target -Algorithm SHA256).Hash.ToLowerInvariant() -ne $file.sha256) { throw 'Installed payload verification failed.' }
 }
 $assembly = [Security.SecurityElement]::Escape((Join-Path $destination 'Mi.Revit.dll'))
-$contents = "<?xml version=`"1.0`" encoding=`"utf-8`"?><RevitAddIns><AddIn Type=`"Application`"><Name>Mi CAD Native</Name><Assembly>$assembly</Assembly><AddInId>$addinId</AddInId><FullClassName>Mi.Revit.App</FullClassName><VendorId>STUDIO</VendorId><VendorDescription>Mi native project CAD connection</VendorDescription></AddIn></RevitAddIns>"
+$contents = "<?xml version=`"1.0`" encoding=`"utf-8`"?><RevitAddIns><AddIn Type=`"Application`"><Name>Mi CAD Native</Name><Assembly>$assembly</Assembly><AddInId>$addinId</AddInId><FullClassName>Mi.Revit.App</FullClassName><VendorId>MIPU</VendorId><VendorDescription>Mi native project CAD connection</VendorDescription></AddIn></RevitAddIns>"
 New-Item -ItemType Directory -Path (Split-Path $manifest) -Force | Out-Null
 $temporary = "$manifest.$([Guid]::NewGuid().ToString('N')).tmp"
 [IO.File]::WriteAllText($temporary, $contents, (New-Object Text.UTF8Encoding($false)))

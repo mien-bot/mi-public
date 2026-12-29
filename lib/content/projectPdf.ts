@@ -6,10 +6,12 @@ import { DROPBOX_ROOT } from "./paths";
 import { getProject } from "./projects";
 
 function relativeSegments(value: string): string[] {
-  if (!value.trim() || path.isAbsolute(value) || value.includes("\0")) {
+  if (!value.trim() || path.posix.isAbsolute(value) || path.win32.isAbsolute(value) || /[:\0]/.test(value)) {
     throw new Error("Choose a project-relative PDF path.");
   }
-  return value.replaceAll("\\", "/").split("/").filter(Boolean);
+  const segments = value.replaceAll("\\", "/").split("/").filter(Boolean);
+  if (segments.includes("..")) throw new Error("The PDF path escapes this project.");
+  return segments;
 }
 
 export async function inspectProjectPdf(

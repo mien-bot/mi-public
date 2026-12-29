@@ -47,7 +47,7 @@ describe("GET /api/projects/next-numbering", () => {
     dropboxRoot = temporaryRoot();
     const projectsRoot = path.join(dropboxRoot, "Projects");
     fs.mkdirSync(path.join(projectsRoot, "07_SampleStudio"), { recursive: true });
-    fs.mkdirSync(path.join(projectsRoot, "11_1002 S Example Blvd Ave"), { recursive: true });
+    fs.mkdirSync(path.join(projectsRoot, "11_0000 N Fictional Fixture A Way Ave"), { recursive: true });
     fs.mkdirSync(path.join(projectsRoot, "Project Template"), { recursive: true });
 
     const response = await GET();

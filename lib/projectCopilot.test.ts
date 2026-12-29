@@ -128,7 +128,7 @@ describe("project copilot reply parser", () => {
         kind: "memory-note",
         title: "Confirmed address",
         reason: "The user corrected it in chat.",
-        data: { entry: "The address is 1002 S Example Blvd, not 2828." },
+        data: { entry: "The address is 0000 N Fictional Fixture A Way, not 2828." },
       },
       {
         id: "review-occupant-load",
@@ -439,7 +439,7 @@ describe("patch proposals carry only the keys that were submitted", () => {
       kind: "project-details",
       title: "Set the office address",
       reason: "Confirmed from the marketing plan.",
-      data: { address: "100 Example St, Chicago, IL" },
+      data: { address: "0000 Fictional Fixture C St, Chicago, IL" },
     });
 
     expect(result.success).toBe(true);
@@ -454,12 +454,12 @@ describe("patch proposals carry only the keys that were submitted", () => {
       scope: "Other",
       project_type: "Marketing",
     };
-    const patch = projectDetailsPatchSchema.parse({ address: "100 Example St, Chicago, IL" });
+    const patch = projectDetailsPatchSchema.parse({ address: "0000 Fictional Fixture C St, Chicago, IL" });
     const merged = { ...stored, ...patch };
 
     expect(merged).toEqual({
       client_name: "STUDIO",
-      address: "100 Example St, Chicago, IL",
+      address: "0000 Fictional Fixture C St, Chicago, IL",
       scope: "Other",
       project_type: "Marketing",
     });

@@ -1,9 +1,9 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const mocks = vi.hoisted(() => ({
-  capture: vi.fn(() => ({ status: "saved", fileName: "proposal.json", proposalCount: 2 })),
+  capture: vi.fn<typeof import("@/lib/content").captureProjectTerminalProposalReply>(() => ({ status: "saved", fileName: "proposal.json", proposalCount: 2 })),
   list: vi.fn(() => [{ envelope: { id: "agent-envelope" }, pendingProposals: [], resolvedProposals: [], hash: "hash" }]),
-  resolve: vi.fn(() => "next-hash"),
+  resolve: vi.fn<typeof import("@/lib/content").resolveAgentInboxProposals>(() => "next-hash"),
 }));
 
 vi.mock("@/lib/content", () => ({

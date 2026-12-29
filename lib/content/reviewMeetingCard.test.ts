@@ -1,3 +1,4 @@
+// All records used by these tests are synthetic fixtures, not live project records.
 import { describe, expect, it } from "vitest";
 import { reviewCardContentSchema, type ReviewCardContent } from "./reviewInbox";
 import {
@@ -32,7 +33,7 @@ describe("describeMeetingContent", () => {
         "- Move the electrical panel to the corridor.",
         "",
         "## Action items",
-        "- Price the panel relocation — Alex (due 2026-09-01)",
+        "- Price the panel relocation — FICTIONAL PERSON A (due 2026-09-01)",
         "- Send the revised plan to Casey",
         "",
         "## Open questions",
@@ -50,7 +51,7 @@ describe("describeMeetingContent", () => {
     expect(details.summary).toBe("Walked the second floor and the rear stair.");
     expect(details.decisions).toEqual(["Keep the existing stair.", "Move the electrical panel to the corridor."]);
     expect(details.actionItems).toEqual([
-      { description: "Price the panel relocation", owner: "Alex", dueDate: "2026-09-01" },
+      { description: "Price the panel relocation", owner: "FICTIONAL PERSON A", dueDate: "2026-09-01" },
       { description: "Send the revised plan to Casey", owner: "", dueDate: "" },
     ]);
     expect(details.openQuestions).toEqual(["Does the corridor width still clear with the panel?"]);
@@ -62,13 +63,14 @@ describe("describeMeetingContent", () => {
       body: "## Summary\nIgnored in favour of the structured summary.",
       meeting: {
         date: "2026-08-14",
+        meeting_type: "Meeting",
         start_time: "09:00",
         end_time: "10:00",
         timezone: "America/Chicago",
         attendees: ["Example Client"],
         summary: "Structured summary.",
         decisions: ["Structured decision."],
-        action_items: [{ description: "Structured action", owner: "Alex", due_date: "next week" }],
+        action_items: [{ description: "Structured action", owner: "FICTIONAL PERSON A", due_date: "next week" }],
         open_questions: [],
         risks: [],
       },
@@ -76,7 +78,7 @@ describe("describeMeetingContent", () => {
 
     expect(details.summary).toBe("Structured summary.");
     expect(details.decisions).toEqual(["Structured decision."]);
-    expect(details.actionItems[0]).toEqual({ description: "Structured action", owner: "Alex", dueDate: "next week" });
+    expect(details.actionItems[0]).toEqual({ description: "Structured action", owner: "FICTIONAL PERSON A", dueDate: "next week" });
   });
 
   it("treats a one-paragraph body as the summary rather than rendering an empty card", () => {
@@ -100,7 +102,7 @@ describe("describeMeetingContent", () => {
   it("reads a written-out date the entry stated in prose, when it names only one", () => {
     // The shape agents actually write when they never use a Date: heading.
     const prose = describeMeetingContent(content({
-      body: "The August 16, 2026 meeting covered the cafe and front desk. Alex and Taylor attended.",
+      body: "The August 16, 2026 meeting covered the cafe and front desk. FICTIONAL PERSON A and Taylor attended.",
     }), "2026-08-16T18:00:00.000Z");
     expect(prose.when.date).toBe("2026-08-16");
 
@@ -144,9 +146,9 @@ describe("describeMeetingContent", () => {
 
 describe("parseActionItem", () => {
   it("reads only explicit owner and due markers, leaving everything else in the description", () => {
-    expect(parseActionItem("- Send the fee proposal (owner: Alex) (due 2026-09-01)")).toEqual({
+    expect(parseActionItem("- Send the fee proposal (owner: FICTIONAL PERSON A) (due 2026-09-01)")).toEqual({
       description: "Send the fee proposal",
-      owner: "Alex",
+      owner: "FICTIONAL PERSON A",
       dueDate: "2026-09-01",
     });
     expect(parseActionItem("- Call the structural engineer about the stair")).toEqual({
@@ -170,7 +172,7 @@ describe("planMeetingSplit", () => {
       body: [
         "## Summary", "Walked the floor.",
         "## Decisions", "- Keep the stair.",
-        "## Action items", "- Price the panel — Alex",
+        "## Action items", "- Price the panel — FICTIONAL PERSON A",
         "## Risks", "- Stair may fail rise/run.",
         "## Open questions", "- Corridor width?",
       ].join("\n"),
@@ -182,10 +184,10 @@ describe("planMeetingSplit", () => {
 
   it("carries the owner and due date into the action card's body", () => {
     const details = describeMeetingContent(content({
-      body: "## Action items\n- Price the panel relocation (owner: Alex) (due 2026-09-01)",
+      body: "## Action items\n- Price the panel relocation (owner: FICTIONAL PERSON A) (due 2026-09-01)",
     }), null);
     const action = planMeetingSplit(details).find((part) => part.kind === "action");
-    expect(action?.body).toContain("Owner: Alex");
+    expect(action?.body).toContain("Owner: FICTIONAL PERSON A");
     expect(action?.body).toContain("Due: 2026-09-01");
   });
 });

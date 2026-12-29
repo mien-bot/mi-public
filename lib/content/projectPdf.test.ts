@@ -18,10 +18,10 @@ import { inspectProjectPdf } from "./projectPdf";
 describe("project PDF inspection", () => {
   beforeEach(() => {
     vi.clearAllMocks();
-    mocks.resolveConfirmed.mockReturnValue("C:\\Dropbox\\Projects\\Demo");
+    mocks.resolveConfirmed.mockReturnValue("C:\\ExampleDropbox\\Projects\\Demo");
     mocks.resolveFile.mockReturnValue({
       ok: true,
-      absolutePath: "C:\\Dropbox\\Projects\\Demo\\Admin\\evidence.pdf",
+      absolutePath: "C:\\ExampleDropbox\\Projects\\Demo\\Admin\\evidence.pdf",
       contentType: "application/pdf",
     });
     mocks.extract.mockResolvedValue({ summary: { page_count: 1 } });
@@ -32,9 +32,17 @@ describe("project PDF inspection", () => {
       .resolves.toEqual({ summary: { page_count: 1 } });
     expect(mocks.resolveConfirmed).toHaveBeenCalledWith("C:\\Dropbox", "Projects/Demo");
     expect(mocks.resolveFile).toHaveBeenCalledWith(
-      "C:\\Dropbox\\Projects\\Demo",
+      "C:\\ExampleDropbox\\Projects\\Demo",
       ["Admin", "evidence.pdf"],
     );
+  });
+
+  it("rejects foreign-platform absolute and drive-relative paths before resolving any file", async () => {
+    for (const input of ["C:\\outside.pdf", "C:outside.pdf", "/outside.pdf", "\\\\server\\share\\outside.pdf", "folder/../outside.pdf"]) {
+      await expect(inspectProjectPdf("demo", input)).rejects.toThrow(/project-relative|escapes this project/i);
+    }
+    expect(mocks.resolveFile).not.toHaveBeenCalled();
+    expect(mocks.extract).not.toHaveBeenCalled();
   });
 
   it("rejects traversal, absolute paths, missing files, and non-PDF inputs", async () => {

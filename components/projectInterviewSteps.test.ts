@@ -13,6 +13,11 @@ function emptyDetails(): ProjectDetails {
     fee: null,
     fee_currency: "USD",
     fee_notes: "",
+    phases: [],
+    contract_start_date: "",
+    contract_end_date: "",
+    contract_duration: "",
+    payments: [],
     contract_link_or_path: "",
   };
 }
@@ -21,13 +26,18 @@ function filledDetails(): ProjectDetails {
   return {
     client_name: "Acme LLC",
     client_contacts: [{ name: "Jane Doe", role: "Owner", email: "user@example.com", phone: "" }],
-    address: "123 Main St",
+    address: "0000 Fictional Fixture B St",
     scope: "New restaurant build-out",
     project_type: "Restaurant",
     team: [{ name: "Example User", role: "Architect" }],
     fee: 50_000,
     fee_currency: "USD",
     fee_notes: "",
+    phases: [],
+    contract_start_date: "",
+    contract_end_date: "",
+    contract_duration: "",
+    payments: [],
     contract_link_or_path: "",
   };
 }
@@ -132,7 +142,7 @@ describe("computeInterviewSteps", () => {
     const details: ProjectDetails = {
       ...emptyDetails(),
       client_name: "Acme LLC", // client_contacts still empty -> client-contacts stays needed
-      address: "123 Main St",
+      address: "0000 Fictional Fixture B St",
       scope: "New restaurant build-out",
       // project_type left blank -> address-scope stays needed
       team: [{ name: "Example User", role: "Architect" }],
@@ -162,14 +172,14 @@ describe("computeInterviewSteps", () => {
 
   it("skips address-scope only once address, scope, and project_type are all non-blank", () => {
     const almostThere = computeInterviewSteps(
-      { ...emptyDetails(), address: "123 Main St", scope: "Renovation" },
+      { ...emptyDetails(), address: "0000 Fictional Fixture B St", scope: "Renovation" },
       emptyMeta(),
       emptySchedule(),
     );
     expect(findStep(almostThere, "address-scope").needed).toBe(true);
 
     const complete = computeInterviewSteps(
-      { ...emptyDetails(), address: "123 Main St", scope: "Renovation", project_type: "Retail" },
+      { ...emptyDetails(), address: "0000 Fictional Fixture B St", scope: "Renovation", project_type: "Retail" },
       emptyMeta(),
       emptySchedule(),
     );

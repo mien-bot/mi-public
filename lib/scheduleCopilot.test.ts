@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { parseScheduleCopilotReply } from "./scheduleCopilot";
 
-const PAGE_ID = "abc12345abc12345abc12345abc12345";
+const PAGE_ID = "00000000000040008000000000000001";
 
 describe("schedule copilot replies", () => {
   it("parses a reschedule proposal", () => {
@@ -77,14 +77,14 @@ describe("schedule copilot replies", () => {
 
   it("parses a project-linked create proposal", () => {
     const reply = parseScheduleCopilotReply(`\`\`\`mi-schedule-proposals
-{"version":1,"proposals":[{"id":"add-example-meeting","title":"Add client meeting","reason":"Requested by user","kind":"schedule-create","data":{"name":"Client meeting","date":"2026-08-10","type":"Client Meeting","startTime":"2026-08-10T09:30:00-05:00","endTime":"2026-08-10T10:30:00-05:00","projectPageId":"${PAGE_ID}","projectName":"1002 S Example Blvd"}}]}
+{"version":1,"proposals":[{"id":"add-example-meeting","title":"Add client meeting","reason":"Requested by user","kind":"schedule-create","data":{"name":"Client meeting","date":"2026-08-10","type":"Client Meeting","startTime":"2026-08-10T09:30:00-05:00","endTime":"2026-08-10T10:30:00-05:00","projectPageId":"${PAGE_ID}","projectName":"0000 N Fictional Fixture A Way"}}]}
 \`\`\``);
 
     expect(reply.proposals[0]).toMatchObject({
       kind: "schedule-create",
       data: {
         projectPageId: PAGE_ID,
-        projectName: "1002 S Example Blvd",
+        projectName: "0000 N Fictional Fixture A Way",
         startTime: "2026-08-10T09:30:00-05:00",
         endTime: "2026-08-10T10:30:00-05:00",
       },

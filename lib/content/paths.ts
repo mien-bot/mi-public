@@ -20,7 +20,7 @@ export const LEADS_DIR = path.join(REPO_ROOT, "leads");
 export const PERMIT_QAQC_DIR = path.join(REPO_ROOT, "permit-qaqc");
 
 /**
- * Per-machine Dropbox sync root (e.g. "E:\Dropbox\STUDIO" on this machine — a
+ * Per-machine Dropbox sync root (e.g. "E:\ExampleDropbox\ExampleFirm" on this machine — a
  * different person's Dropbox client syncs the same shared folder to a
  * different local path on theirs). Set in .env.local, which is gitignored —
  * never hardcode a path here. A project links to its Dropbox folder via

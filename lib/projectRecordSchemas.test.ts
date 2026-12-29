@@ -25,7 +25,7 @@ describe("project record schemas", () => {
     expect(projectRecordReferenceSchema.safeParse({
       kind: "dropbox-file",
       label: "Unsafe",
-      path: "C:\\Dropbox\\secret.pdf",
+      path: "C:\\ExampleDropbox\\secret.pdf",
     }).success).toBe(false);
   });
 

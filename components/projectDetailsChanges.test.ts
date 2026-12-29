@@ -5,7 +5,7 @@ import { projectDetailsChanges } from "./projectDetailsChanges";
 describe("project details review", () => {
   it("shows every changed field including removals and nested people and phases", () => {
     const before = projectDetailsSchema.parse({ scope: "Old scope", client_contacts: [{ name: "Lee" }] });
-    const after = projectDetailsSchema.parse({ scope: "Revised scope", address: "123 Main St", phases: [{ id: "phase-one", name: "Design" }] });
+    const after = projectDetailsSchema.parse({ scope: "Revised scope", address: "0000 Fictional Fixture B St", phases: [{ id: "phase-one", name: "Design" }] });
     const changes = projectDetailsChanges(before, after);
     expect(changes.map(item => item.key)).toEqual(["address", "scope", "client_contacts", "phases"]);
     expect(changes.find(item => item.key === "client_contacts")?.after).toBe("Not recorded");

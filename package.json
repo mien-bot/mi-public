@@ -2,7 +2,7 @@
   "name": "mi-workspace",
   "version": "0.6.10",
   "productName": "Mi",
-  "description": "Local-first project operations workspace",
+  "description": "Local-first project management and AI workspace built for architects",
   "author": "Mi contributors",
   "private": true,
   "main": "electron/main.js",
@@ -26,7 +26,7 @@
     "test:desktop:cad": "node scripts/verify-cad.cjs",
     "start": "next start --hostname 127.0.0.1",
     "lint": "eslint",
-    "validate-content": "tsx scripts/validate-content.ts",
+    "validate-content": "node --import tsx scripts/validate-content.ts",
     "new-project": "tsx scripts/new-project.ts",
     "new-client": "tsx scripts/new-client.ts",
     "new-lead": "tsx scripts/new-lead.ts",
@@ -53,7 +53,11 @@
     "verify:mac": "node scripts/verify-mac-release.mjs",
     "package:mac": "npm run dist:mac:installer",
     "package": "npm run dist:win:installer",
-    "smoke:installed": "node scripts/smoke-installed.mjs"
+    "smoke:installed": "node scripts/smoke-installed.mjs",
+    "typecheck:all": "tsc --noEmit -p tsconfig.json",
+    "typecheck:build": "tsc --noEmit -p tsconfig.json",
+    "privacy:check": "node scripts/check-public-privacy.mjs",
+    "check:public-tree": "node scripts/check-public-tree.mjs"
   },
   "build": {
     "appId": "org.mi.workspace",
@@ -179,10 +183,10 @@
     "jszip": "^3.10.1",
     "mailparser": "^3.9.14",
     "marked": "^18.0.7",
-    "next": "16.2.11",
+    "next": "16.4.6",
     "node-pty": "^1.2.0-beta.14",
     "pdf-lib": "^1.17.1",
-    "pdfjs-dist": "^6.1.200",
+    "pdfjs-dist": "6.5.438",
     "react": "19.2.4",
     "react-dom": "19.2.4",
     "tailwindcss": "^4",
@@ -196,7 +200,7 @@
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
-    "electron": "43.2.0",
+    "electron": "43.10.1",
     "electron-builder": "^26.15.3",
     "eslint": "^9",
     "eslint-config-next": "16.2.11",
@@ -205,5 +209,32 @@
   },
   "engines": {
     "node": ">=22.13.0"
+  },
+  "homepage": "https://hylo.work",
+  "keywords": [
+    "architecture",
+    "architects",
+    "project-management",
+    "local-first",
+    "ai-workspace",
+    "electron",
+    "cad",
+    "bim"
+  ],
+  "overrides": {
+    "@tailwindcss/typography": {
+      "postcss-selector-parser": "6.1.6"
+    },
+    "minimatch@3.1.5": {
+      "brace-expansion": "1.1.21"
+    },
+    "app-builder-lib": {
+      "semver": "7.8.6",
+      "minimatch@^10.2.5": "11.0.30"
+    },
+    "@electron/universal": {
+      "minimatch@^9.0.3": "11.0.30"
+    },
+    "tar": "8.0.2"
   }
 }

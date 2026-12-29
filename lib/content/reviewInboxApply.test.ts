@@ -1,3 +1,4 @@
+// All records used by these tests are synthetic fixtures, not live project records.
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const mocks = vi.hoisted(() => {
@@ -47,7 +48,7 @@ const mocks = vi.hoisted(() => {
       engagement: engagements[slug],
       hash: `hash-${slug}`,
     })),
-    updatePermitQaqcEngagement: vi.fn((slug: string, engagement: Record<string, unknown>) => {
+    updatePermitQaqcEngagement: vi.fn<(slug: string, engagement: Record<string, unknown>, options?: { expectedHash?: string }) => { slug: string; engagement: Record<string, unknown> }>((slug, engagement) => {
       engagements[slug] = engagement;
       return { slug, engagement };
     }),
@@ -84,11 +85,11 @@ import {
 } from "./reviewInboxApply";
 
 const LEAD_SLUG = "1000-w-example-blvd";
-const QAQC_SLUG = "1005-s-example-ave";
+const QAQC_SLUG = "0000-n-fictional-fixture-f-ave";
 
 function engagement(overrides: Record<string, unknown> = {}): Record<string, unknown> {
   return {
-    name: "1005 S Example Ave",
+    name: "0000 N Fictional Fixture F Ave",
     submitting_firm: "Consultant",
     status: "received",
     dropbox_path: null,
@@ -147,7 +148,7 @@ function card(overrides: Partial<ReviewCard> = {}): ReviewCard {
         "## Decisions",
         "- Keep the existing stair.",
         "## Action items",
-        "- Price the panel relocation (owner: Alex) (due 2026-09-01)",
+        "- Price the panel relocation (owner: FICTIONAL OWNER A) (due 2026-09-01)",
       ].join("\n"),
       why: "The stair decision changes the plan set.",
       visibility: "internal",
@@ -242,8 +243,8 @@ describe("describeDestinations", () => {
   });
 
   it("explains itself instead of offering nothing when the record cannot be read", () => {
-    const [option] = describeDestinations("permit-qaqc", "some-engagement", card({
-      workspace: { type: "permit-qaqc", slug: "some-engagement" },
+    const [option] = describeDestinations("permit-qaqc", "fixture-lead-converted", card({
+      workspace: { type: "permit-qaqc", slug: "fixture-lead-converted" },
     }));
     expect(option.available).toBe(false);
     expect(option.unavailableReason).toContain("was not found");
@@ -426,7 +427,7 @@ describe("applyReviewCardToDestination", () => {
     expect(written.summary).toContain("Walked the second floor.");
     // The action item keeps its owner and its due date, both stated in the entry.
     expect(written.action_items).toEqual([
-      { description: "Price the panel relocation", owner: "Alex", due_date: "2026-09-01" },
+      { description: "Price the panel relocation", owner: "FICTIONAL OWNER A", due_date: "2026-09-01" },
     ]);
     // Provenance and anything the meeting schema has no field for survive in raw notes.
     expect(String(written.raw_notes)).toContain("Mi/inbox/entry-abc123.json");
@@ -504,7 +505,7 @@ describe("planBulkApply", () => {
     const plan = planBulkApply({
       kind: "lead",
       slug: LEAD_SLUG,
-      cards: [clean[0], card({ id: "entry-other", workspace: { type: "lead", slug: "other-lead" } })],
+      cards: [clean[0], card({ id: "entry-other", workspace: { type: "lead", slug: "fixture-stale-lead" } })],
       destinationKind: "lead-notes",
     });
     expect(plan.allowed).toBe(false);
@@ -638,7 +639,7 @@ describe("permit QAQC destinations", () => {
   });
 
   it("requires a folder choice before a folder destination can be planned", () => {
-    mocks.engagements[QAQC_SLUG] = engagement({ dropbox_path: "Projects/7001" });
+    mocks.engagements[QAQC_SLUG] = engagement({ dropbox_path: "__mi_public_test_fixture__/mock-folder-a" });
     const plan = planBulkApply({ kind: "permit-qaqc", slug: QAQC_SLUG, cards: [qaqcCard()], destinationKind: "workspace-folder" });
     expect(plan.allowed).toBe(false);
     expect(plan.blockers).toContain("Choose a folder before saving.");

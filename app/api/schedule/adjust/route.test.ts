@@ -34,8 +34,8 @@ vi.mock("@/src/adapters/notion/schedule", () => ({
 
 import { POST } from "./route";
 
-const PAGE_ID = "abc12345abc12345abc12345abc12345";
-const PROJECT_ID = "def67890def67890def67890def67890";
+const PAGE_ID = "00000000000040008000000000000001";
+const PROJECT_ID = "00000000000040008000000000000002";
 
 describe("schedule removal confirmation", () => {
   const proposal = { id: "remove-meeting", title: "Remove meeting", reason: "Plans changed", kind: "schedule-remove",
@@ -101,7 +101,7 @@ const projectCreateProposal = {
     startTime: "2026-08-10T09:30:00-05:00",
     endTime: "2026-08-10T10:30:00-05:00",
     projectPageId: PROJECT_ID,
-    projectName: "1002 S Example Blvd",
+    projectName: "0000 N Fictional Fixture A Way",
   },
 };
 

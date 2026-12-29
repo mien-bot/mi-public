@@ -12,7 +12,7 @@ import {
 import type { ScheduleSnapshotEntry } from "@/types/electron";
 
 const entry: ScheduleSnapshotEntry = {
-  notion_page_id: "abc12345abc12345abc12345abc12345",
+  notion_page_id: "00000000000040008000000000000001",
   name: "Permit deadline",
   date: "2026-08-05",
   start_time: null,

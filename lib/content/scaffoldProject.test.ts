@@ -39,14 +39,14 @@ describe("scaffoldProject", () => {
     projectsDir = temporaryRoot();
     scaffoldProject("demo", "Demo Project", {
       client: "Acme",
-      address: "123 Main St",
+      address: "0000 Fictional Fixture B St",
       status: "in-progress",
       notionPageId: "abc-123",
       dropboxPath: "Projects/12_Demo Project",
     });
     const projectYaml = fs.readFileSync(path.join(projectsDir, "demo", "project.yaml"), "utf8");
     expect(projectYaml).toContain('client: "Acme"');
-    expect(projectYaml).toContain('address: "123 Main St"');
+    expect(projectYaml).toContain('address: "0000 Fictional Fixture B St"');
     expect(projectYaml).toContain("status: in-progress");
     expect(projectYaml).toContain('notion_page_id: "abc-123"');
     expect(projectYaml).toContain('dropbox_path: "Projects/12_Demo Project"');

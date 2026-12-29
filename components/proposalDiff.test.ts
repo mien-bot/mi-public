@@ -15,6 +15,10 @@ const storedDetails: ProjectDetails = {
   fee_notes: "",
   contract_link_or_path: "",
   phases: [],
+  contract_start_date: "",
+  contract_end_date: "",
+  contract_duration: "",
+  payments: [],
 };
 
 describe("fieldValueText", () => {
@@ -43,7 +47,7 @@ describe("patchDiffRow", () => {
   });
 
   it("does not flag an ordinary change", () => {
-    expect(patchDiffRow("address", "STUDIO", "100 Example St").badge).toBeUndefined();
+    expect(patchDiffRow("address", "STUDIO", "0000 Fictional Fixture C St").badge).toBeUndefined();
   });
 
   it("treats emptying a populated list as a clear", () => {
@@ -62,9 +66,9 @@ describe("diffRows for a project-details proposal", () => {
   }) as unknown as ProjectCopilotProposal;
 
   it("shows the stored value as the before side", () => {
-    const rows = diffRows(proposal({ address: "100 Example St, Chicago, IL" }), { details: storedDetails });
+    const rows = diffRows(proposal({ address: "0000 Fictional Fixture C St, Chicago, IL" }), { details: storedDetails });
     expect(rows).toEqual([
-      { label: "address", from: "STUDIO", to: "100 Example St, Chicago, IL", badge: undefined },
+      { label: "address", from: "STUDIO", to: "0000 Fictional Fixture C St, Chicago, IL", badge: undefined },
     ]);
   });
 
@@ -75,7 +79,7 @@ describe("diffRows for a project-details proposal", () => {
    */
   it("marks every field the payload would blank", () => {
     const rows = diffRows(
-      proposal({ client_name: "", scope: "", project_type: "", address: "100 Example St, Chicago, IL" }),
+      proposal({ client_name: "", scope: "", project_type: "", address: "0000 Fictional Fixture C St, Chicago, IL" }),
       { details: storedDetails },
     );
     const cleared = rows.filter((row) => row.badge?.tone === "danger").map((row) => row.label);
@@ -83,8 +87,8 @@ describe("diffRows for a project-details proposal", () => {
   });
 
   it("falls back to a plain to-value when no stored record is in scope", () => {
-    const rows = diffRows(proposal({ address: "100 Example St" }), {});
-    expect(rows).toEqual([{ label: "address", from: "", to: "100 Example St", badge: undefined }]);
+    const rows = diffRows(proposal({ address: "0000 Fictional Fixture C St" }), {});
+    expect(rows).toEqual([{ label: "address", from: "", to: "0000 Fictional Fixture C St", badge: undefined }]);
   });
 });
 

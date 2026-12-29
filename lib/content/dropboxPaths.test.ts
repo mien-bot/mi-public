@@ -6,7 +6,7 @@ import {
 } from "./dropboxPaths";
 
 describe("Dropbox project folder containment", () => {
-  const root = path.resolve("C:/Dropbox/STUDIO");
+  const root = path.resolve("C:/ExampleDropbox/STUDIO");
 
   it("persists a normalized relative path", () => {
     expect(normalizeDropboxSelection(root, path.join(root, "Projects", "Demo")))

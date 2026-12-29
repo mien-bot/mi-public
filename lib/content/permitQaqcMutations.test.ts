@@ -33,22 +33,22 @@ describe("permit QAQC mutations", () => {
   afterEach(() => fs.rmSync(root, { recursive: true, force: true }));
 
   it("creates an explicitly named, schema-valid engagement folder without silently changing its slug", () => {
-    const result = createPermitQaqcEngagement("914-example-ave", VALID_ENGAGEMENT, { permitQaqcDir });
-    expect(result.slug).toBe("914-example-ave");
-    expect(fs.existsSync(path.join(permitQaqcDir, "914-example-ave", "qaqc.yaml"))).toBe(true);
+    const result = createPermitQaqcEngagement("0000-fictional-fixture-h-ave", VALID_ENGAGEMENT, { permitQaqcDir });
+    expect(result.slug).toBe("0000-fictional-fixture-h-ave");
+    expect(fs.existsSync(path.join(permitQaqcDir, "0000-fictional-fixture-h-ave", "qaqc.yaml"))).toBe(true);
     expect(loadYaml(fs.readFileSync(result.filePath, "utf8"))).toMatchObject({
       name: "example-record-13",
       submitting_firm: "SampleConsultant",
     });
     // creation also scaffolds the reviews/ subdir
-    expect(fs.existsSync(path.join(permitQaqcDir, "914-example-ave", "reviews"))).toBe(true);
+    expect(fs.existsSync(path.join(permitQaqcDir, "0000-fictional-fixture-h-ave", "reviews"))).toBe(true);
   });
 
   it("rejects traversal, reserved slugs, and case-insensitive collisions", () => {
     expect(() => createPermitQaqcEngagement("../outside", VALID_ENGAGEMENT, { permitQaqcDir })).toThrow(/lowercase/);
     expect(() => createPermitQaqcEngagement("new", VALID_ENGAGEMENT, { permitQaqcDir })).toThrow(/reserved/);
-    fs.mkdirSync(path.join(permitQaqcDir, "914-example-AVE"));
-    expect(() => createPermitQaqcEngagement("914-example-ave", VALID_ENGAGEMENT, { permitQaqcDir })).toThrow(/already exists/);
+    fs.mkdirSync(path.join(permitQaqcDir, "0000-FICTIONAL-FIXTURE-H-AVE"));
+    expect(() => createPermitQaqcEngagement("0000-fictional-fixture-h-ave", VALID_ENGAGEMENT, { permitQaqcDir })).toThrow(/already exists/);
   });
 
   it("rejects an engagement missing a required field", () => {
@@ -58,11 +58,11 @@ describe("permit QAQC mutations", () => {
   });
 
   it("updates recoverably while preserving unrelated YAML fields", () => {
-    createPermitQaqcEngagement("914-example-ave", VALID_ENGAGEMENT, { permitQaqcDir });
-    const filePath = path.join(permitQaqcDir, "914-example-ave", "qaqc.yaml");
+    createPermitQaqcEngagement("0000-fictional-fixture-h-ave", VALID_ENGAGEMENT, { permitQaqcDir });
+    const filePath = path.join(permitQaqcDir, "0000-fictional-fixture-h-ave", "qaqc.yaml");
     fs.writeFileSync(filePath, fs.readFileSync(filePath, "utf8") + "future_field: keep-me\n");
 
-    const result = updatePermitQaqcEngagement("914-example-ave", {
+    const result = updatePermitQaqcEngagement("0000-fictional-fixture-h-ave", {
       ...VALID_ENGAGEMENT,
       status: "response-sent",
     }, { permitQaqcDir });
@@ -74,7 +74,7 @@ describe("permit QAQC mutations", () => {
   });
 
   describe("completion", () => {
-    const slug = "914-example-ave";
+    const slug = "0000-fictional-fixture-h-ave";
     const complete = { action: "complete", confirmed: true, expectedName: VALID_ENGAGEMENT.name };
     const reopen = { ...complete, action: "reopen" };
     const read = () => loadYaml(
@@ -135,19 +135,19 @@ describe("permit QAQC mutations", () => {
   });
 
   it("deletes only after exact confirmation and backs up the whole engagement folder recoverably", () => {
-    createPermitQaqcEngagement("914-example-ave", VALID_ENGAGEMENT, { permitQaqcDir });
+    createPermitQaqcEngagement("0000-fictional-fixture-h-ave", VALID_ENGAGEMENT, { permitQaqcDir });
 
-    expect(() => deletePermitQaqcEngagement("914-example-ave", {
+    expect(() => deletePermitQaqcEngagement("0000-fictional-fixture-h-ave", {
       confirmed: false,
       expectedName: VALID_ENGAGEMENT.name,
     }, { permitQaqcDir })).toThrow(/confirmation/);
-    expect(() => deletePermitQaqcEngagement("914-example-ave", {
+    expect(() => deletePermitQaqcEngagement("0000-fictional-fixture-h-ave", {
       confirmed: true,
       expectedName: "Different Engagement",
     }, { permitQaqcDir })).toThrow(/changed/);
-    expect(fs.existsSync(path.join(permitQaqcDir, "914-example-ave"))).toBe(true);
+    expect(fs.existsSync(path.join(permitQaqcDir, "0000-fictional-fixture-h-ave"))).toBe(true);
 
-    const result = deletePermitQaqcEngagement("914-example-ave", {
+    const result = deletePermitQaqcEngagement("0000-fictional-fixture-h-ave", {
       confirmed: true,
       expectedName: VALID_ENGAGEMENT.name,
     }, { permitQaqcDir });

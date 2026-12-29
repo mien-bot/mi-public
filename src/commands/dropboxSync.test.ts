@@ -3,12 +3,12 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 const mocks = vi.hoisted(() => ({
   preview: vi.fn(() => ({
     mirrored: true,
-    destination: "C:\\Dropbox\\STUDIO\\Projects\\Demo\\Mi",
+    destination: "C:\\ExampleDropbox\\STUDIO\\Projects\\Demo\\Mi",
     fileCount: 12,
   })),
   mirror: vi.fn(() => ({
     mirrored: true,
-    destination: "C:\\Dropbox\\STUDIO\\Projects\\Demo\\Mi",
+    destination: "C:\\ExampleDropbox\\STUDIO\\Projects\\Demo\\Mi",
     fileCount: 12,
   })),
 }));

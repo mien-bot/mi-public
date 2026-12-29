@@ -12,7 +12,7 @@ const { resolveInstalledProjectWorkspace } = require("./projectRuntime");
 
 /**
  * Everyone at the firm syncs the same Dropbox contents, but each person's local Dropbox folder
- * has its own name and location -- one partner's root is `E:\Dropbox\STUDIO`, another's is
+ * has its own name and location -- one partner's root is `E:\ExampleDropbox\STUDIO`, another's is
  * `D:\Dropbox (Personal)\EXAMPLE STUDIO`. Only that absolute root is per-machine; every stored
  * path is relative to it. These build two roots whose names share nothing and whose contents
  * are identical, then assert every workspace resolver lands on the same folder relative to

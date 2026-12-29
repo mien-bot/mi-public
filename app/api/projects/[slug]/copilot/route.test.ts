@@ -6,10 +6,10 @@ const mocks = vi.hoisted(() => ({
   createProjectScheduleEntry: vi.fn(),
   writeProjectWorklog: vi.fn(),
   appendProjectMemoryNote: vi.fn(() => "/projects/demo/memory/notes.md"),
-  appendDropboxProjectMemoryNote: vi.fn(() => "E:\\Dropbox\\STUDIO\\Demo\\Mi\\memory\\notes.md"),
+  appendDropboxProjectMemoryNote: vi.fn(() => "E:\\ExampleDropbox\\STUDIO\\Demo\\Mi\\memory\\notes.md"),
   previewDropboxProjectMemory: vi.fn(() => ({
     available: true as boolean,
-    destination: "E:\\Dropbox\\STUDIO\\Demo\\Mi\\memory\\notes.md" as string | undefined,
+    destination: "E:\\ExampleDropbox\\STUDIO\\Demo\\Mi\\memory\\notes.md" as string | undefined,
     currentHash: "memory-hash" as string | null | undefined,
     reason: undefined as string | undefined,
   })),
@@ -43,7 +43,7 @@ vi.mock("@/lib/content", () => ({
       slug: "demo",
       meta: {
         name: "Demo Project",
-        address: "123 Main St",
+        address: "0000 Fictional Fixture B St",
         client: "Demo Client",
         status: "in-progress",
         building_type: null,
@@ -120,7 +120,7 @@ describe("copilot Notion policy boundary", () => {
     mocks.isWriteAllowed.mockReturnValue(false);
     mocks.previewDropboxProjectMemory.mockReturnValue({
       available: true,
-      destination: "E:\\Dropbox\\STUDIO\\Demo\\Mi\\memory\\notes.md",
+      destination: "E:\\ExampleDropbox\\STUDIO\\Demo\\Mi\\memory\\notes.md",
       currentHash: "memory-hash",
       reason: undefined,
     });
@@ -378,7 +378,7 @@ describe("project-meta proposal (guided interview's building & occupancy step)",
     // Merged onto the existing meta -- untouched fields (name/address/client/status) survive.
     expect(writtenMeta).toMatchObject({
       name: "Demo Project",
-      address: "123 Main St",
+      address: "0000 Fictional Fixture B St",
       client: "Demo Client",
       status: "in-progress",
       building_type: "mixed-use",
@@ -453,7 +453,7 @@ describe("confirming a partial project-details proposal", () => {
           kind: "project-details",
           title: "Set the office address",
           reason: "Confirmed from the marketing plan.",
-          data: { address: "100 Example St, Chicago, IL" },
+          data: { address: "0000 Fictional Fixture C St, Chicago, IL" },
         },
       }),
     });
@@ -463,7 +463,7 @@ describe("confirming a partial project-details proposal", () => {
     expect(mocks.writeProjectDetails).toHaveBeenCalledTimes(1);
 
     const written = mocks.writeProjectDetails.mock.calls[0][1];
-    expect(written).toEqual({ ...stored, address: "100 Example St, Chicago, IL" });
+    expect(written).toEqual({ ...stored, address: "0000 Fictional Fixture C St, Chicago, IL" });
   });
 
   it("still lets a proposal deliberately clear a field it names", async () => {

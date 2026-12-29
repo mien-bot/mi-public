@@ -9,7 +9,7 @@ const mocks = vi.hoisted(() => ({
 
 vi.mock("./projects", () => ({ getProject: () => mocks.project }));
 // Deterministic regardless of this machine's real .env.local DROPBOX_ROOT.
-vi.mock("./paths", () => ({ DROPBOX_ROOT: "C:\\Dropbox\\STUDIO", PROJECTS_DIR: "C:\\repo\\projects" }));
+vi.mock("./paths", () => ({ DROPBOX_ROOT: "C:\\ExampleDropbox\\STUDIO", PROJECTS_DIR: "C:\\repo\\projects" }));
 
 import {
   mirrorProjectKnowledge,

@@ -27,6 +27,6 @@ describe("contract DOCX drafts", () => {
   });
 
   it("creates a filesystem-safe draft filename", () => {
-    expect(safeContractFilename("1002 S Example Blvd: Permit / Phase 1")).toBe("1002-S-Example-Blvd-Permit-Phase-1-draft.docx");
+    expect(safeContractFilename("0000 N Fictional Fixture A Way: Permit / Phase 1")).toBe("0000-N-Fictional-Fixture-A-Way-Permit-Phase-1-draft.docx");
   });
 });

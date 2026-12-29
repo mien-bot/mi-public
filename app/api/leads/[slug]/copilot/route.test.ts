@@ -1,44 +1,45 @@
+// All data in this file is invented solely for unit tests. No real project, contact, date, path, or external identifier is used.
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const mocks = vi.hoisted(() => {
   const leads = {
     alpha: {
-      name: "Alpha Lead",
+      name: "SYNTHETIC TEST LEAD A",
       source: "referral",
-      contact_name: "Alpha Owner",
+      contact_name: "FICTIONAL CONTACT A",
       contact_email: "",
       contact_phone: "",
       referrer_name: "",
-      date_received: "2026-07-20",
+      date_received: "2099-01-01",
       status: "new",
       estimated_value: null,
       notes: "",
       lost_reason: null,
       converted_project_slug: null,
       converted_date: null,
-      dropbox_path: "Leads/Alpha",
+      dropbox_path: "__mi_public_test_fixture__/mock-folder-a",
       contract_stage: "not-sent",
       contract_notes: "",
-      notion_page_id: "notion-alpha",
+      notion_page_id: "fake-notion-page-fixture-a",
     },
     beta: {
-      name: "Beta Lead",
+      name: "SYNTHETIC TEST LEAD B",
       source: "website",
-      contact_name: "Beta Owner",
+      contact_name: "FICTIONAL CONTACT B",
       contact_email: "",
       contact_phone: "",
       referrer_name: "",
-      date_received: "2026-07-21",
+      date_received: "2099-01-02",
       status: "qualified",
       estimated_value: null,
       notes: "",
       lost_reason: null,
       converted_project_slug: null,
       converted_date: null,
-      dropbox_path: "Leads/Beta",
+      dropbox_path: "__mi_public_test_fixture__/mock-folder-b",
       contract_stage: "not-sent",
       contract_notes: "",
-      notion_page_id: "notion-beta",
+      notion_page_id: "fake-notion-page-fixture-b",
     },
   } as Record<string, Record<string, unknown>>;
   return {
@@ -49,12 +50,12 @@ const mocks = vi.hoisted(() => {
       return { lead };
     }),
     writeLeadMeetingNote: vi.fn((slug: string, meeting: { date: string; id: string }) => (
-      `C:\\firm\\leads\\${slug}\\meetings\\${meeting.date}-${meeting.id}.md`
+      `C:\\__mi_public_test_fixture__\\leads\\${slug}\\meetings\\${meeting.date}-${meeting.id}.md`
     )),
     syncLeadToNotion: vi.fn(async (_slug: string, lead: Record<string, unknown>) => ({
       notionSynced: true,
       notionUrl: null,
-      notionError: null,
+      notionError: null as string | null,
       lead,
     })),
   };
@@ -67,7 +68,7 @@ vi.mock("@/lib/content", () => ({
   writeLeadMeetingNote: mocks.writeLeadMeetingNote,
 }));
 vi.mock("@/lib/content/leads", () => ({
-  leadDir: vi.fn((slug: string) => `C:\\firm\\leads\\${slug}`),
+  leadDir: vi.fn((slug: string) => `C:\\__mi_public_test_fixture__\\leads\\${slug}`),
 }));
 vi.mock("@/lib/content/leadNotionSync", () => ({
   syncLeadToNotion: mocks.syncLeadToNotion,
@@ -89,36 +90,36 @@ function request(slug: string, body: unknown) {
 }
 
 const updateProposal = {
-  id: "update-alpha-contact",
-  title: "Update owner contact",
-  reason: "Record the confirmed owner name.",
+  id: "fixture-update-a",
+  title: "Synthetic fixture update",
+  reason: "Exercise mocked update",
   kind: "lead-update",
-  data: { contact_name: "Updated Alpha Owner", status: "qualified" },
+  data: { contact_name: "FICTIONAL UPDATED CONTACT", status: "qualified" },
 };
 
 const meetingProposal = {
-  id: "beta-site-visit",
-  title: "Beta site visit",
-  reason: "Record the reviewed site-visit summary.",
+  id: "fixture-meeting-a",
+  title: "Synthetic fixture meeting",
+  reason: "Exercise mocked meeting",
   kind: "lead-meeting",
   data: {
-    id: "beta-site-visit",
-    title: "Beta site visit",
+    id: "fixture-meeting-a",
+    title: "Synthetic fixture meeting",
     meeting_type: "Site Visit",
     meeting_status: "planned",
-    date: "2026-07-28",
+    date: "2099-02-01",
     start_time: "10:00",
     end_time: "11:00",
-    timezone: "America/Chicago",
-    attendees: ["Alex"],
-    objective: "Confirm the existing kitchen before design starts.",
-    preparation: ["Review the contract."],
+    timezone: "Etc/UTC",
+    attendees: ["FICTIONAL ATTENDEE A"],
+    objective: "Exercise the fixture meeting handler",
+    preparation: ["Prepare synthetic fixture A"],
     agenda_items: [
-      { topic: "Contract scope", duration_minutes: 15, desired_outcome: "Confirm the site-visit scope." },
-      { topic: "Existing conditions", duration_minutes: 45, desired_outcome: "Capture open questions." },
+      { topic: "Fixture agenda A", duration_minutes: 15, desired_outcome: "Mock outcome A" },
+      { topic: "Fixture agenda B", duration_minutes: 45, desired_outcome: "Mock outcome B" },
     ],
-    raw_notes: "Measured kitchen.",
-    summary: "Existing kitchen measured.",
+    raw_notes: "Synthetic raw note",
+    summary: "Synthetic summary",
     decisions: [],
     action_items: [],
     open_questions: [],
@@ -128,14 +129,14 @@ const meetingProposal = {
 describe("lead copilot apply boundary", () => {
   beforeEach(() => {
     vi.clearAllMocks();
-    mocks.leads.alpha.contact_name = "Alpha Owner";
+    mocks.leads.alpha.contact_name = "FICTIONAL CONTACT A";
     mocks.leads.alpha.status = "new";
-    mocks.leads.alpha.notion_page_id = "notion-alpha";
-    mocks.leads.beta.notion_page_id = "notion-beta";
+    mocks.leads.alpha.notion_page_id = "fake-notion-page-fixture-a";
+    mocks.leads.beta.notion_page_id = "fake-notion-page-fixture-b";
     mocks.syncLeadToNotion.mockImplementation(async (_slug, lead) => ({
       notionSynced: true,
       notionUrl: null,
-      notionError: null,
+      notionError: null as string | null,
       lead,
     }));
   });
@@ -162,17 +163,17 @@ describe("lead copilot apply boundary", () => {
     expect(mocks.updateLead).toHaveBeenCalledWith(
       "alpha",
       expect.objectContaining({
-        name: "Alpha Lead",
-        contact_name: "Updated Alpha Owner",
+        name: "SYNTHETIC TEST LEAD A",
+        contact_name: "FICTIONAL UPDATED CONTACT",
         status: "qualified",
-        notion_page_id: "notion-alpha",
-        dropbox_path: "Leads/Alpha",
+        notion_page_id: "fake-notion-page-fixture-a",
+        dropbox_path: "__mi_public_test_fixture__/mock-folder-a",
       }),
       { expectedHash: "hash-alpha" },
     );
     expect(mocks.syncLeadToNotion).toHaveBeenCalledWith(
       "alpha",
-      expect.objectContaining({ notion_page_id: "notion-alpha" }),
+      expect.objectContaining({ notion_page_id: "fake-notion-page-fixture-a" }),
     );
     expect(mocks.updateLead).not.toHaveBeenCalledWith("beta", expect.anything(), expect.anything());
     expect(body.result.notion.status).toBe("synced");
@@ -191,9 +192,9 @@ describe("lead copilot apply boundary", () => {
     expect(mocks.writeLeadMeetingNote).toHaveBeenCalledWith("beta", meetingNoteSchema.parse(meetingProposal.data));
     expect(mocks.syncLeadToNotion).toHaveBeenCalledWith(
       "beta",
-      expect.objectContaining({ notion_page_id: "notion-beta" }),
+      expect.objectContaining({ notion_page_id: "fake-notion-page-fixture-b" }),
     );
-    expect(body.result.local.file).toBe("meetings/2026-07-28-beta-site-visit.md");
+    expect(body.result.local.file).toBe("meetings/2099-02-01-fixture-meeting-a.md");
   });
 
   it("blocks external writes when the exact lead has no confirmed Notion page", async () => {
@@ -212,11 +213,11 @@ describe("lead copilot apply boundary", () => {
   it("rejects a firm-memory-note proposal -- that belongs on the shared /api/leads/memory route", async () => {
     const response = await POST(request("alpha", {
       proposal: {
-        id: "shared-insight",
-        title: "Shared insight",
-        reason: "Reusable across leads",
+        id: "fixture-unsupported-a",
+        title: "Synthetic unsupported operation",
+        reason: "Exercise input rejection",
         kind: "firm-memory-note",
-        data: { entry: "Always ask about permit status early." },
+        data: { entry: "Synthetic fixture entry" },
       },
       confirmed: true,
     }), { params: Promise.resolve({ slug: "alpha" }) });
@@ -230,7 +231,7 @@ describe("lead copilot apply boundary", () => {
     mocks.syncLeadToNotion.mockResolvedValue({
       notionSynced: false,
       notionUrl: null,
-      notionError: "Synthetic Notion outage",
+      notionError: "Simulated fixture sync failure",
       lead: mocks.leads.beta,
     });
     const response = await POST(request("beta", {
@@ -242,6 +243,6 @@ describe("lead copilot apply boundary", () => {
 
     expect(response.status).toBe(200);
     expect(mocks.writeLeadMeetingNote).toHaveBeenCalledOnce();
-    expect(body.result.notion).toEqual({ status: "failed", error: "Synthetic Notion outage" });
+    expect(body.result.notion).toEqual({ status: "failed", error: "Simulated fixture sync failure" });
   });
 });

@@ -46,6 +46,7 @@ describe("Notion lead properties", () => {
       decisions: ["Keep island"],
       action_items: [{ description: "Send plan", owner: "Alex", due_date: "" }],
       open_questions: [],
+      decision_records: [], blocking_questions: [], impacts: [], sources: [],
     }]) as Record<string, { rich_text: Array<{ text: { content: string } }> }>;
 
     expect(properties).not.toHaveProperty("Notes");
