@@ -1,3 +1,4 @@
+// All records used by these tests are synthetic fixtures, not live project records.
 import { describe, expect, it } from "vitest";
 import type {
   Checklist,
@@ -13,11 +14,11 @@ import type { Project } from "./projects";
 import { buildSearchIndex, type SearchIndexReaders } from "./searchIndex";
 
 const project: Project = {
-  slug: "alpha-office",
+  slug: "fixture-project-alpha",
   meta: {
-    name: "Alpha Office",
-    address: "100 Main Street",
-    client: "Alpha Client",
+    name: "Fictional Fixture Project Alpha",
+    address: "0000 Fictional Fixture G Street",
+    client: "FICTIONAL CLIENT ALPHA",
     status: "in-progress",
     building_type: "office",
     occupancy_group: ["B"],
@@ -92,7 +93,7 @@ const documents: Record<"submissions" | "contracts" | "inspiration", LibraryDocu
     title: "Owner Agreement",
     tags: ["executed"],
     added_date: "2026-01-03",
-    source: "Alpha Client",
+    source: "FICTIONAL CLIENT ALPHA",
     notes: "Executed agreement metadata only.",
   },
   inspiration: {
@@ -131,8 +132,8 @@ const decision: ProjectDecision = {
   status: "decided",
   decision_date: "2026-07-24",
   recorded_at: "2026-07-24T17:30:00.000Z",
-  confirmed_by: "Alex",
-  deciders: ["Alex", "Owner"],
+  confirmed_by: "FICTIONAL TEAM MEMBER A",
+  deciders: ["FICTIONAL TEAM MEMBER A", "Owner"],
   context: "The lobby needs a coordinated ceiling approach.",
   options: [{ label: "Wood slats", summary: "Warm finish with accessible panels." }],
   outcome: "Proceed with wood slats.",
@@ -144,6 +145,7 @@ const decision: ProjectDecision = {
     label: "Owner meeting",
     path: "meetings/2026-07-24-owner.md",
     item_id: "decision-1",
+    url: null, source_date: null, notes: "",
   }],
   supersedes: null,
   superseded_by: null,
@@ -158,11 +160,11 @@ const siteReport: ProjectSiteReport = {
   visit_date: "2026-07-25",
   created_at: "2026-07-25T17:30:00.000Z",
   updated_at: "2026-07-25T18:00:00.000Z",
-  confirmed_by: "Alex",
+  confirmed_by: "FICTIONAL TEAM MEMBER A",
   purpose: "Verify demolition assumptions.",
   scope: "First floor public areas.",
   participants: [
-    { name: "Alex", role: "Architect" },
+    { name: "FICTIONAL TEAM MEMBER A", role: "Architect" },
     { name: "Contractor", role: "General contractor" },
   ],
   conditions: {
@@ -184,6 +186,7 @@ const siteReport: ProjectSiteReport = {
       kind: "project-file",
       label: "Lobby floor photo",
       path: "site-photos/2026-07-25-lobby.jpg",
+      url: null, item_id: null, source_date: null, notes: "",
     }],
     owner: null,
     due_date: null,
@@ -210,7 +213,7 @@ function createReaders(overrides: Partial<SearchIndexReaders> = {}): SearchIndex
     getQaqcChecklist: () => qaqc,
     getProjectDocuments: (_slug, folder) => [documents[folder]],
     getAllLibraryCollections: () => [
-      { slug: "firm-standards", name: "Firm Standards", documents: [libraryDocument] },
+      { slug: "fixture-library-collection", name: "Fictional Fixture Library Collection", documents: [libraryDocument] },
     ],
     ...overrides,
   };
@@ -234,34 +237,34 @@ describe("operational search index", () => {
       "library-document",
     ]);
     expect(entries.find(({ type }) => type === "markup")?.href).toBe(
-      "/projects/alpha-office",
+      "/projects/fixture-project-alpha",
     );
     expect(entries.find(({ type }) => type === "permit")?.href).toBe(
-      "/projects/alpha-office",
+      "/projects/fixture-project-alpha",
     );
     expect(entries.find(({ type }) => type === "drawing")?.href).toBe(
-      "/projects/alpha-office/drawings",
+      "/projects/fixture-project-alpha/drawings",
     );
     expect(entries.find(({ type }) => type === "decision")?.href).toBe(
-      "/projects/alpha-office/decisions#decision-lobby-ceiling",
+      "/projects/fixture-project-alpha/decisions#decision-lobby-ceiling",
     );
     expect(entries.find(({ type }) => type === "site-report")?.href).toBe(
-      "/projects/alpha-office/site-reports#site-report-existing-conditions",
+      "/projects/fixture-project-alpha/site-reports#site-report-existing-conditions",
     );
     expect(entries.find(({ type }) => type === "qaqc-item")?.href).toBe(
-      "/projects/alpha-office/qaqc",
+      "/projects/fixture-project-alpha/qaqc",
     );
     expect(entries.find(({ type }) => type === "submission")?.href).toBe(
-      "/projects/alpha-office/submissions",
+      "/projects/fixture-project-alpha/submissions",
     );
     expect(entries.find(({ type }) => type === "contract")?.href).toBe(
-      "/projects/alpha-office/contracts",
+      "/projects/fixture-project-alpha/contracts",
     );
     expect(entries.find(({ type }) => type === "inspiration")?.href).toBe(
-      "/projects/alpha-office/inspiration",
+      "/projects/fixture-project-alpha/inspiration",
     );
     expect(entries.find(({ type }) => type === "library-document")?.href).toBe(
-      "/library/firm-standards",
+      "/library/fixture-library-collection",
     );
   });
 
@@ -281,16 +284,16 @@ describe("operational search index", () => {
       "QA-17 Verify rated wall continuity architectural flagged IBC-706 A-401 detail 7 coordination review",
     );
     expect(entries.find(({ type }) => type === "contract")?.searchText).toContain(
-      "owner-agreement.pdf Owner Agreement executed 2026-01-03 Alpha Client Executed agreement metadata only.",
+      "owner-agreement.pdf Owner Agreement executed 2026-01-03 FICTIONAL CLIENT ALPHA Executed agreement metadata only.",
     );
     expect(entries.find(({ type }) => type === "library-document")?.searchText).toContain(
       "office-standards.pdf Office Planning Standards office planning 2026-03-05 STUDIO research Tracked firm-library metadata.",
     );
     expect(entries.find(({ type }) => type === "decision")?.searchText).toContain(
-      "Lobby ceiling direction decided 2026-07-24 Alex Alex Owner",
+      "Lobby ceiling direction decided 2026-07-24 FICTIONAL TEAM MEMBER A FICTIONAL TEAM MEMBER A Owner",
     );
     expect(entries.find(({ type }) => type === "site-report")?.searchText).toContain(
-      "Existing conditions walk reviewed manual 2026-07-25 Alex",
+      "Existing conditions walk reviewed manual 2026-07-25 FICTIONAL TEAM MEMBER A",
     );
     expect(entries.find(({ type }) => type === "site-report")?.searchText).not.toContain(
       "binary image",
@@ -302,8 +305,8 @@ describe("operational search index", () => {
       getMarkupIndex: () => [markup, markup],
       getAllLibraryCollections: () => [
         {
-          slug: "firm-standards",
-          name: "Firm Standards",
+          slug: "fixture-library-collection",
+          name: "Fictional Fixture Library Collection",
           documents: [libraryDocument, libraryDocument],
         },
       ],
@@ -332,15 +335,15 @@ describe("operational search index", () => {
 
   it("indexes permit QAQC engagements as a distinct type, separate from projects/leads", () => {
     const entries = buildSearchIndex(
-      createReaders({ getAllPermitQaqcEngagements: () => [{ slug: "914-example-ave", engagement: qaqcEngagement }] }),
+      createReaders({ getAllPermitQaqcEngagements: () => [{ slug: "0000-fictional-fixture-h-ave", engagement: qaqcEngagement }] }),
     );
 
     const entry = entries.find(({ type }) => type === "qaqc-engagement");
     expect(entry).toMatchObject({
-      id: "qaqc-engagement:914-example-ave",
+      id: "qaqc-engagement:0000-fictional-fixture-h-ave",
       title: "example-record-13",
       subtitle: "Permit QAQC — SampleConsultant · in-review",
-      href: "/permit-qaqc/914-example-ave",
+      href: "/permit-qaqc/0000-fictional-fixture-h-ave",
     });
     expect(entry?.searchText).toContain("example-record-13 SampleConsultant in-review 03 Rev. 1 stamp request.");
   });

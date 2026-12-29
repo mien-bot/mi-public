@@ -59,11 +59,11 @@ describe("embedded project chat UI contract", () => {
       getProjectChatPanelContext({
         pathname: "/",
         projectSlug: "example-project-59",
-        projectName: "1002 S Example Blvd",
+        projectName: "0000 N Fictional Fixture A Way",
       }),
     ).toEqual({
       embeddedInProject: false,
-      projectName: "1002 S Example Blvd",
+      projectName: "0000 N Fictional Fixture A Way",
       projectHref: "/projects/example-project-59",
     });
   });

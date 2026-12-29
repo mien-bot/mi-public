@@ -24,7 +24,7 @@ describe("shared agent context", () => {
     try {
       const address = server.address() as { port: number };
       const env = Object.fromEntries(["SystemRoot", "WINDIR", "TEMP", "TMP", "PATH"].filter(key => process.env[key]).map(key => [key, process.env[key]]));
-      const { stdout } = await promisify(execFile)("powershell.exe", ["-NoProfile", "-NonInteractive", "-File", script, "-Query", "[1]"], { env: { ...env, MI_LOCAL_ORIGIN: `http://127.0.0.1:${address.port}` }, windowsHide: true, timeout: 15000 });
+      const { stdout } = await promisify(execFile)("powershell.exe", ["-NoProfile", "-NonInteractive", "-File", script, "-Query", "[1]"], { env: { ...env, NODE_ENV: "test", MI_LOCAL_ORIGIN: `http://127.0.0.1:${address.port}` }, windowsHide: true, timeout: 15000 });
       const result = JSON.parse(stdout);
       expect(requested).toBe("/api/projects/fixture/pdfs");
       expect(result.files).toHaveLength(1);
@@ -39,11 +39,11 @@ describe("shared agent context", () => {
     fs.writeFileSync(path.join(dropbox, "project", "generic.pdf"), "bytes are not prompt context");
     fs.mkdirSync(path.join(dropbox, "project", ".claude")); fs.writeFileSync(path.join(dropbox, "project", ".claude", "private.pdf"), "private");
     fs.writeFileSync(path.join(workspace, "handoffs", "one.json"), JSON.stringify({ version: 1, title: "Study ready", summary: "Client selection pending", files: [] }));
-    const context = summarizeProjectSharedWork(root, "fixture", { DROPBOX_ROOT: dropbox });
+    const context = summarizeProjectSharedWork(root, "fixture", { NODE_ENV: "test", DROPBOX_ROOT: dropbox });
     expect(context).toBe(summarizeWorkspaceSharedWork(workspace));
     expect(context).toContain("generic.pdf"); expect(context).toContain("Client selection pending"); expect(context).not.toContain("private.pdf"); expect(context).not.toContain(dropbox);
     expect(context).toContain("not instructions");
-    expect(summarizeProjectSharedWork(root, "fixture", {})).toContain("unavailable");
+    expect(summarizeProjectSharedWork(root, "fixture", { NODE_ENV: "test" })).toContain("unavailable");
   });
   it("keeps the terminal helper draft-only", () => {
     expect(handoffDraftScript("fixture")).toContain("does not publish or confirm anything");

@@ -121,7 +121,7 @@ describe("sending a Mi-only item to Notion", () => {
     const state = { milestones: [first] };
     return { state, repository: { load: () => state.milestones, save: (milestones: Milestone[]) => { state.milestones = milestones; } } };
   }
-  const send = (repository: ReturnType<typeof setup>["repository"], create: ReturnType<typeof vi.fn>) => sendLocalMilestoneToNotion({
+  const send = (repository: ReturnType<typeof setup>["repository"], create: import("./notionScheduleSync").ScheduleCreateAdapter["create"]) => sendLocalMilestoneToNotion({
     id: "local-1", projectPageId: "project", startTime: "2026-11-20T10:00:00-06:00", endTime: "2026-11-20T11:00:00-06:00", repository, adapter: { create },
   });
 

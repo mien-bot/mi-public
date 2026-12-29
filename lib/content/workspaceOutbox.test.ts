@@ -103,7 +103,7 @@ describe("appendOutboxEntryTo", () => {
   it("refuses absolute evidence paths so an entry cannot point outside the workspace", () => {
     const place = location();
     const result = appendOutboxEntryTo(place, entry({
-      evidence: [{ path: "C:/Users/secrets.txt", quote: "" }],
+      evidence: [{ path: "C:/Users/ExampleUser", quote: "" }],
     }));
     expect(result).toMatchObject({ status: "invalid" });
   });

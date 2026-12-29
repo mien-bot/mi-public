@@ -19,7 +19,7 @@ vi.mock("@/lib/content/leadDropboxFolder", () => ({
   previewLeadDropboxFolder: mocks.previewLeadDropboxFolder,
   applyLeadDropboxFolder: mocks.applyLeadDropboxFolder,
 }));
-vi.mock("@/lib/content/paths", () => ({ DROPBOX_ROOT: "C:/Dropbox/STUDIO" }));
+vi.mock("@/lib/content/paths", () => ({ DROPBOX_ROOT: "C:/ExampleDropbox/STUDIO" }));
 vi.mock("@/src/adapters/notion/leads", () => ({ createNotionLead: vi.fn() }));
 vi.mock("@/src/policies/approvals", () => ({ isWriteAllowed: vi.fn(() => false) }));
 
@@ -71,7 +71,7 @@ describe("POST /api/leads Dropbox setup", () => {
     }));
     expect(response.status).toBe(201);
     expect(mocks.previewLeadDropboxFolder).toHaveBeenCalledWith(
-      "C:/Dropbox/STUDIO",
+      "C:/ExampleDropbox/STUDIO",
       "Leads/Demo",
       "create",
     );

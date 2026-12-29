@@ -45,6 +45,10 @@ const EMPTY_DETAILS: ProjectDetails = {
   fee_currency: "USD",
   fee_notes: "",
   phases: [],
+  contract_start_date: "",
+  contract_end_date: "",
+  contract_duration: "",
+  payments: [],
   contract_link_or_path: "",
 };
 

@@ -21,8 +21,8 @@ describe("splitKnowledgeBody", () => {
   });
 
   it("leaves a hand-written note whole", () => {
-    expect(splitKnowledgeBody("- The address is **1002 Example Blvd**.")).toEqual({
-      summary: "- The address is **1002 Example Blvd**.",
+    expect(splitKnowledgeBody("- The address is **0000 Fictional Fixture E Road**.")).toEqual({
+      summary: "- The address is **0000 Fictional Fixture E Road**.",
       details: "",
     });
   });

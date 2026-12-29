@@ -3,7 +3,7 @@ const path = require("node:path");
 const crypto = require("node:crypto");
 const { spawnSync, execFile } = require("node:child_process");
 const { minimizedEnvironment } = require("../childEnvironment");
-const ADDIN_ID = "a7e3505e-21c2-4e29-92b1-4c6db1fc44f2";
+const ADDIN_ID = "2f63113e-bfe2-468a-aba4-50aa02c1266a";
 const hash = bytes => crypto.createHash("sha256").update(bytes).digest("hex");
 /**
  * The add-in generation this Mi build needs. Every build recompiles and re-signs the DLL, so a
@@ -44,7 +44,7 @@ function nativeVersion(revitRoot = path.join(process.env.ProgramFiles || "C:\\Pr
 }
 
 const AUTOCAD_ADDIN_VERSION = "0.1.0";
-const AUTOCAD_PRODUCT = "{5C1D5E0B-7E7A-4B62-9C57-3E9B1C0A2D27}";
+const AUTOCAD_PRODUCT = "{CCAE65B7-BE6D-4D22-B561-BA984635F2F8}";
 /**
  * Supported full-AutoCAD releases. Each runs its own .NET runtime and gets its own build, in its
  * own series folder of one bundle. Anything not listed here (LT, 2022, 2025-2026, verticals) is
@@ -183,7 +183,7 @@ function installedAutocadApis() {
   return apis;
 }
 
-// The signature checks below prove a file is intact and signed by STUDIO's exact certificate. That
+// The signature checks below prove a file is intact and signed by the explicitly configured public-edition signing certificate. That
 // certificate is self-signed, so a computer that does not trust it reports UnknownError rather
 // than Valid. Altering a signed file gives neither status. No trust setting is read or changed.
 // Autoloader bundle, one per Windows user. Ownership is proven by ProductCode, never by folder name.
@@ -209,7 +209,7 @@ function installAutocad({ payloadDirectory, appData, action = "install", checkRu
       const verified = spawnSync("powershell.exe", ["-NoProfile", "-NonInteractive", "-Command",
         `& { param($p) $s=Get-AuthenticodeSignature -LiteralPath $p; if(@('Valid','UnknownError') -notcontains [string]$s.Status -or $s.SignerCertificate.Thumbprint -ne '0000000000000000000000000000000000000000'){exit 1} } '${dll.replaceAll("'", "''")}'`],
         { encoding: "utf8", windowsHide: true, timeout: 10000, env: minimizedEnvironment() });
-      if (verified.status !== 0) throw new Error("The STUDIO add-in signature could not be verified. No trust settings were changed.");
+      if (verified.status !== 0) throw new Error("The configured add-in signature could not be verified. No trust settings were changed.");
     }
   }
   const apis = installedApis ?? installedAutocadApis();
@@ -254,7 +254,7 @@ function installNative({ payloadDirectory, localAppData, appData, action = "inst
     const verified = spawnSync("powershell.exe", ["-NoProfile", "-NonInteractive", "-Command",
       `& { param($p) $s=Get-AuthenticodeSignature -LiteralPath $p; if(@('Valid','UnknownError') -notcontains [string]$s.Status -or $s.SignerCertificate.Thumbprint -ne '0000000000000000000000000000000000000000'){exit 1} } '${dll.replaceAll("'", "''")}'`],
       { encoding: "utf8", windowsHide: true, timeout: 10000, env: minimizedEnvironment() });
-    if (verified.status !== 0) throw new Error("The STUDIO add-in signature could not be verified. No trust settings were changed.");
+    if (verified.status !== 0) throw new Error("The configured add-in signature could not be verified. No trust settings were changed.");
   }
   if ((apiVersion ?? nativeVersion()) !== payload.apiVersion) throw new Error("This native build requires Revit API 26.5.0.0. Other Revit builds need their own validated payload.");
   const identity = hash(Buffer.from(JSON.stringify(payload))).slice(0, 16);
@@ -268,7 +268,7 @@ function installNative({ payloadDirectory, localAppData, appData, action = "inst
     if (hash(fs.readFileSync(target)) !== file.sha256) throw new Error("Installed add-in verification failed.");
   }
   writeCompatibility(destination);
-  const contents = `<?xml version="1.0" encoding="utf-8"?>\n<RevitAddIns><AddIn Type="Application"><Name>Mi CAD Native</Name><Assembly>${xml(path.join(destination, "Mi.Revit.dll"))}</Assembly><AddInId>${ADDIN_ID}</AddInId><FullClassName>Mi.Revit.App</FullClassName><VendorId>STUDIO</VendorId><VendorDescription>Mi native project CAD connection</VendorDescription></AddIn></RevitAddIns>\n`;
+  const contents = `<?xml version="1.0" encoding="utf-8"?>\n<RevitAddIns><AddIn Type="Application"><Name>Mi CAD Native</Name><Assembly>${xml(path.join(destination, "Mi.Revit.dll"))}</Assembly><AddInId>${ADDIN_ID}</AddInId><FullClassName>Mi.Revit.App</FullClassName><VendorId>MIPU</VendorId><VendorDescription>Mi native project CAD connection</VendorDescription></AddIn></RevitAddIns>\n`;
   fs.mkdirSync(path.dirname(manifestFile), { recursive: true });
   const temporary = `${manifestFile}.${crypto.randomUUID()}.tmp`;
   fs.writeFileSync(temporary, contents, { flag: "wx", encoding: "utf8" });

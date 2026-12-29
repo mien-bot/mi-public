@@ -1,3 +1,4 @@
+// All records used by these tests are synthetic fixtures, not live project records.
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
@@ -59,12 +60,12 @@ describe("getProjectMemory", () => {
 
   it("reads back every note appended by a confirmed proposal", () => {
     projectDir = temporaryRoot();
-    appendProjectMemoryNote("demo", { title: "Confirmed address", entry: "The address is 1002 S Example Blvd." });
+    appendProjectMemoryNote("demo", { title: "Confirmed address", entry: "The address is 0000 N Fictional Fixture A Way." });
     appendProjectMemoryNote("demo", { title: "Anchor moved", entry: "NOF Q4 closes 2026-11-13." });
 
     const memory = getProjectMemory("demo");
     expect(memory?.sections).toEqual([
-      { title: "Confirmed address", body: "The address is 1002 S Example Blvd." },
+      { title: "Confirmed address", body: "The address is 0000 N Fictional Fixture A Way." },
       { title: "Anchor moved", body: "NOF Q4 closes 2026-11-13." },
     ]);
     expect(memory?.lastUpdated).toMatch(/^\d{4}-\d{2}-\d{2}$/);
@@ -89,12 +90,12 @@ describe("getProjectMemory", () => {
 describe("appendProjectMemoryNote", () => {
   it("creates memory/notes.md with a heading section when none exists yet", () => {
     projectDir = temporaryRoot();
-    appendProjectMemoryNote("demo", { title: "Confirmed address", entry: "The address is 1002 S Example Blvd." });
+    appendProjectMemoryNote("demo", { title: "Confirmed address", entry: "The address is 0000 N Fictional Fixture A Way." });
 
     const content = fs.readFileSync(path.join(projectDir, "memory", "notes.md"), "utf8");
     expect(content).toContain("last_updated:");
     expect(content).toContain("## Confirmed address");
-    expect(content).toContain("The address is 1002 S Example Blvd.");
+    expect(content).toContain("The address is 0000 N Fictional Fixture A Way.");
   });
 
   it("appends a new section after existing ones instead of overwriting them", () => {
@@ -267,7 +268,7 @@ describe("getMeetingNotes", () => {
       start_time: "10:00",
       end_time: "11:00",
       timezone: "America/Chicago",
-      attendees: ["Alex", "Client"],
+      attendees: ["FICTIONAL ATTENDEE A", "Client"],
       objective: "Approve the schematic direction.",
       preparation: ["Review the contract."],
       agenda_items: [{ topic: "Scope", duration_minutes: 60, desired_outcome: "Confirm direction." }],
@@ -306,7 +307,7 @@ describe("getMeetingNotes", () => {
       start_time: "13:00",
       end_time: "14:00",
       timezone: "America/Chicago",
-      attendees: ["Alex"],
+      attendees: ["FICTIONAL ATTENDEE A"],
       objective: "Finish the drawing checklist.",
       preparation: [],
       agenda_items: [],

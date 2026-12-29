@@ -538,7 +538,7 @@ describe("Reviewing CAD edits in Mi", () => {
     expect(stored().document).toBe(floor); expect(ids()).toEqual([floor, document]);
     expect(sent.some(([, args]) => args.method === "unbind")).toBe(false);
     const status = await service.status("projects/test", "autocad");
-    expect(status.binding!.drawings!.map(item => item.open)).toEqual([true, true]);
+    expect(status.binding!.drawings!.map((item: { open: boolean }) => item.open)).toEqual([true, true]);
     expect(status.sessions[0].features).toEqual(["multi-drawing"]);
     // Making a connected drawing current needs no dialog in AutoCAD.
     const before = sent.length;

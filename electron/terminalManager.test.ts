@@ -15,7 +15,7 @@ function fakePty() {
     kill: vi.fn(),
   };
   return {
-    pty: { spawn: vi.fn(() => terminal) },
+    pty: { spawn: vi.fn((..._args: [shell: string, args: string[], options: { env: Record<string, string> }]) => terminal) },
     terminal,
     emitData: (data: string) => onData?.(data),
     emitExit: (exitCode: number) => onExit?.({ exitCode }),

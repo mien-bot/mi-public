@@ -24,7 +24,7 @@ const seed = () => { fs.mkdirSync(path.dirname(scheduleFile), { recursive: true 
 ] })); };
 seed();
 const projectYaml = path.join(repo, 'projects', slug, 'project.yaml');
-fs.writeFileSync(projectYaml, fs.readFileSync(projectYaml, 'utf8').replace(/^notion_page_id: .*$/m, 'notion_page_id: "3e966723-5a9b-81a7-a0c7-000000000000"'));
+fs.writeFileSync(projectYaml, fs.readFileSync(projectYaml, 'utf8').replace(/^notion_page_id: .*$/m, 'notion_page_id: "00000000-0000-4000-8000-000000000006"'));
 const read = () => yaml.load(fs.readFileSync(scheduleFile, 'utf8')).milestones;
 fs.writeFileSync(path.join(profile, 'config/settings.json'), JSON.stringify({ setupCompleted: true, notionSyncEnabled: false, launchAtLogin: false, launchAtLoginConfigured: true, dropboxRoot: dropbox, dropboxFirmDataPath: 'shared', dropboxFirmDataMigrated: true }));
 const env = Object.fromEntries(['SystemRoot', 'WINDIR', 'TEMP', 'TMP', 'APPDATA', 'LOCALAPPDATA', 'USERPROFILE', 'ComSpec', 'PATH'].filter((k) => process.env[k]).map((k) => [k, process.env[k]]));

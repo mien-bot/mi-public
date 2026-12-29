@@ -22,20 +22,20 @@ describe("permit QAQC readers", () => {
   beforeEach(() => {
     root = fs.mkdtempSync(path.join(os.tmpdir(), "mi-permit-qaqc-read-"));
     permitQaqcDirRoot = path.join(root, "permit-qaqc");
-    fs.mkdirSync(path.join(permitQaqcDirRoot, "914-example-ave"), { recursive: true });
-    fs.writeFileSync(path.join(permitQaqcDirRoot, "914-example-ave", "qaqc.yaml"), VALID_ENGAGEMENT_YAML);
+    fs.mkdirSync(path.join(permitQaqcDirRoot, "0000-fictional-fixture-h-ave"), { recursive: true });
+    fs.writeFileSync(path.join(permitQaqcDirRoot, "0000-fictional-fixture-h-ave", "qaqc.yaml"), VALID_ENGAGEMENT_YAML);
   });
 
   afterEach(() => fs.rmSync(root, { recursive: true, force: true }));
 
   it("lists engagement slugs as directories, not files", () => {
     fs.mkdirSync(path.join(permitQaqcDirRoot, "another-engagement"));
-    expect(getPermitQaqcSlugs(permitQaqcDirRoot).sort()).toEqual(["914-example-ave", "another-engagement"]);
+    expect(getPermitQaqcSlugs(permitQaqcDirRoot).sort()).toEqual(["0000-fictional-fixture-h-ave", "another-engagement"]);
   });
 
   it("reads a single engagement, validated against the schema", () => {
-    const { slug, engagement } = getPermitQaqcEngagement("914-example-ave", permitQaqcDirRoot);
-    expect(slug).toBe("914-example-ave");
+    const { slug, engagement } = getPermitQaqcEngagement("0000-fictional-fixture-h-ave", permitQaqcDirRoot);
+    expect(slug).toBe("0000-fictional-fixture-h-ave");
     expect(engagement).toMatchObject({
       name: "example-record-13",
       submitting_firm: "SampleConsultant",
@@ -51,15 +51,15 @@ describe("permit QAQC readers", () => {
       VALID_ENGAGEMENT_YAML.replace("example-record-13", "Second Engagement"),
     );
     const all = getAllPermitQaqcEngagements(permitQaqcDirRoot);
-    expect(all.map((r) => r.slug).sort()).toEqual(["914-example-ave", "second-engagement"]);
+    expect(all.map((r) => r.slug).sort()).toEqual(["0000-fictional-fixture-h-ave", "second-engagement"]);
   });
 
   it("returns no reviews when the reviews/ folder is empty or missing", () => {
-    expect(getPermitQaqcReviews("914-example-ave", permitQaqcDirRoot)).toEqual([]);
+    expect(getPermitQaqcReviews("0000-fictional-fixture-h-ave", permitQaqcDirRoot)).toEqual([]);
   });
 
   it("reads draft review markdown files, newest first", () => {
-    const reviewsDir = path.join(permitQaqcDirRoot, "914-example-ave", "reviews");
+    const reviewsDir = path.join(permitQaqcDirRoot, "0000-fictional-fixture-h-ave", "reviews");
     fs.mkdirSync(reviewsDir, { recursive: true });
     fs.writeFileSync(
       path.join(reviewsDir, "round-1.md"),
@@ -91,7 +91,7 @@ describe("permit QAQC readers", () => {
         "",
       ].join("\n"),
     );
-    const reviews = getPermitQaqcReviews("914-example-ave", permitQaqcDirRoot);
+    const reviews = getPermitQaqcReviews("0000-fictional-fixture-h-ave", permitQaqcDirRoot);
     expect(reviews.map((r) => r.frontmatter.date)).toEqual(["2026-07-26", "2026-07-20"]);
   });
 });

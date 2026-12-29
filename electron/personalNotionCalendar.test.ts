@@ -18,7 +18,7 @@ function jsonResponse(value: unknown, status = 200) {
 
 describe("personal Notion calendar", () => {
   it("lists only exact accessible data sources and reports their compatible fields", async () => {
-    const fetchImpl = vi.fn(async () => jsonResponse({
+    const fetchImpl = vi.fn(async (..._args: [url: string, init: { headers: Record<string, string>; body: string }]) => jsonResponse({
       results: [
         { object: "page", id: "ignored" },
         {
@@ -71,7 +71,7 @@ describe("personal Notion calendar", () => {
   });
 
   it("writes only reviewed schedule fields to the confirmed data source", async () => {
-    const fetchImpl = vi.fn(async () => jsonResponse({
+    const fetchImpl = vi.fn(async (..._args: [url: string, init: { headers: Record<string, string>; body: string }]) => jsonResponse({
       id: "created-page",
       url: "https://www.notion.so/created-page",
     }));

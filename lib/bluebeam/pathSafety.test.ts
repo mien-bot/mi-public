@@ -52,7 +52,7 @@ describe("resolveCsvSource", () => {
 
   it("rejects a path that looks like a Windows absolute path outside the workspace", () => {
     const markupsDir = makeTempDir();
-    const result = resolveCsvSource(markupsDir, "C:\\Users\\someone\\Downloads\\export.csv");
+    const result = resolveCsvSource(markupsDir, "C:\\Users\\ExampleUser\\Downloads\\export.csv");
     expect(result.ok).toBe(false);
   });
 

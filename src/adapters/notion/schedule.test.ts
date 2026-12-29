@@ -117,7 +117,7 @@ describe("getScheduleEntry", () => {
   it("reads current dates, times, status, and edit version for conflict checks", async () => {
     mockedNotionFetch.mockReset();
     mockedNotionFetch.mockResolvedValueOnce({
-      id: "abc12345-abc1-2345-abc1-2345abc12345",
+      id: "00000000-0000-4000-8000-000000000001",
       url: "https://notion.so/event",
       last_edited_time: "2026-08-05T12:00:00.000Z",
       properties: {
@@ -129,7 +129,7 @@ describe("getScheduleEntry", () => {
       },
     });
 
-    await expect(getScheduleEntry("abc12345abc12345abc12345abc12345")).resolves.toMatchObject({
+    await expect(getScheduleEntry("00000000000040008000000000000001")).resolves.toMatchObject({
       date: "2026-08-06T19:00:00-05:00",
       dateEnd: "2026-08-06T20:00:00-05:00",
       startTime: "2026-08-06T13:33:00-05:00",
@@ -145,7 +145,7 @@ describe("updateScheduleEntryDate", () => {
     mockedNotionFetch.mockReset();
     mockedNotionFetch.mockResolvedValueOnce({});
     await updateScheduleEntryDate({
-      eventPageId: "abc12345abc12345abc12345abc12345",
+      eventPageId: "00000000000040008000000000000001",
       date: "2026-08-11T13:00:00-05:00",
       dateEnd: "2026-08-11T14:30:00-05:00",
     });

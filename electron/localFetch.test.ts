@@ -36,7 +36,7 @@ function httpResponse({
 }
 
 function routedFetch(routes: Record<string, ReturnType<typeof httpResponse>>) {
-  return vi.fn(async (url: string) => {
+  return vi.fn(async (url: string, ..._args: [init: { headers: Record<string, string> }]) => {
     const response = routes[url];
     if (!response) throw new Error(`Unexpected fetch: ${url}`);
     return response;

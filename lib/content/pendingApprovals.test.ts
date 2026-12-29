@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const mocks = vi.hoisted(() => ({
-  listAgentProposalInbox: vi.fn(() => [] as { pendingProposals: unknown[] }[]),
+  listAgentProposalInbox: vi.fn<(slug: string) => { pendingProposals: unknown[] }[]>(() => []),
   getProjectDecisions: vi.fn(() => [] as { decision: { status: string } }[]),
   getProjectSiteReports: vi.fn(() => [] as { report: { status: string; origin: string } }[]),
   getProject: vi.fn((slug: string) => ({ slug, meta: { name: `Name of ${slug}` } })),

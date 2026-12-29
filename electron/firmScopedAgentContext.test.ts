@@ -184,13 +184,13 @@ describe("schedule agent context", () => {
       schema_version: 1,
       generated_at: "2026-07-27T00:00:00.000Z",
       projects: [
-        { notion_page_id: "proj123", name: "1002 S Example Blvd" },
+        { notion_page_id: "proj123", name: "0000 N Fictional Fixture A Way" },
       ],
     }));
 
     const prompt = buildFirmScopedAgentPrompt("Add a client meeting for Example next Tuesday", "schedule", { dataRoot: root });
     expect(prompt).toContain("id=proj123");
-    expect(prompt).toContain("1002 S Example Blvd");
+    expect(prompt).toContain("0000 N Fictional Fixture A Way");
     expect(prompt).toContain("leave it firm-wide");
   });
 });

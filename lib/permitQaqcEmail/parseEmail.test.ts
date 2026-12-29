@@ -7,7 +7,7 @@ import { EmailParseError, parseEmailFile } from "./parseEmail";
 const SIMPLE_EML = [
   "From: SampleConsultant Architects <user@example.com>",
   "To: STUDIO Review <user@example.com>",
-  "Subject: 914 Example Ave Example City Revision 1. - Architect Review and Stamp Request",
+  "Subject: 0000 Fictional Fixture H Ave Example City Revision 1. - Architect Review and Stamp Request",
   "Date: Sun, 26 Jul 2026 10:00:00 -0500",
   'Content-Type: text/plain; charset="utf-8"',
   "",
@@ -53,7 +53,7 @@ describe("permit QAQC email parsing", () => {
 
   it("extracts subject/from/to/date/body from a plain-text email", async () => {
     const parsed = await parseEmailFile(root, ["Received", "26_0726", "request.eml"]);
-    expect(parsed.subject).toBe("914 Example Ave Example City Revision 1. - Architect Review and Stamp Request");
+    expect(parsed.subject).toBe("0000 Fictional Fixture H Ave Example City Revision 1. - Architect Review and Stamp Request");
     expect(parsed.from).toContain("user@example.com");
     expect(parsed.to).toContain("user@example.com");
     expect(parsed.date).toBe(new Date("2026-07-26T15:00:00.000Z").toISOString());
